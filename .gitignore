@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.epiphany/
+.cache/
+.omc/
+*.log
+.DS_Store
