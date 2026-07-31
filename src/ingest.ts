@@ -9,6 +9,10 @@ import { Brain } from './brain.js'
 
 const DB_PATH = process.env.EPIPHANY_DB_PATH ?? join(homedir(), '.epiphany', 'brain.db')
 
+// The on-disk roots where tools write their session logs. The watcher (src/watch.ts) watches
+// these for changes; the sweep below reads them. Keep both fed from this one list.
+export const SOURCE_DIRS: string[] = [join(homedir(), '.grok', 'sessions')]
+
 interface SessionRecord {
   tool: string
   sessionId: string
@@ -45,7 +49,7 @@ function decode(s: string): string {
 
 // Grok writes each session to ~/.grok/sessions/<encoded-cwd>/<session-id>/ with a summary.json.
 function grokSessions(): SessionRecord[] {
-  const base = join(homedir(), '.grok', 'sessions')
+  const base = SOURCE_DIRS[0]
   if (!existsSync(base)) return []
   const records: SessionRecord[] = []
   for (const cwdDir of readdirSync(base)) {
@@ -79,7 +83,7 @@ function grokSessions(): SessionRecord[] {
 
 const SOURCES: Array<() => SessionRecord[]> = [grokSessions]
 
-export async function runIngest(): Promise<void> {
+export async function runIngest(opts: { quiet?: boolean } = {}): Promise<number> {
   const brain = new Brain(DB_PATH)
 
   // Collect only sessions we have not indexed yet, so an empty run never loads the model.
@@ -91,9 +95,9 @@ export async function runIngest(): Promise<void> {
   }
 
   if (fresh.length === 0) {
-    console.log('No new sessions to index.')
+    if (!opts.quiet) console.log('No new sessions to index.')
     brain.close()
-    return
+    return 0
   }
 
   for (const rec of fresh) {
@@ -108,4 +112,5 @@ export async function runIngest(): Promise<void> {
 
   console.log(`\nDone. Indexed ${fresh.length} new session(s).`)
   brain.close()
+  return fresh.length
 }

@@ -75,7 +75,7 @@ export function runStatus(): void {
 
   // --- auto-ingest scheduler ---
   const sched = schedulerState()
-  const state = sched.installed && sched.loaded ? 'running (every 10 min)' : sched.installed ? 'installed but not loaded' : 'not installed'
-  console.log(`\nAuto-ingest: ${state}`)
-  if (!sched.installed) console.log('             turn it on with: epiphany schedule')
+  const state = sched.installed && sched.loaded ? 'watching (real-time)' : sched.installed ? 'installed but not loaded' : 'not installed'
+  console.log(`\nAuto-capture: ${state}`)
+  if (!sched.installed) console.log('              turn it on with: epiphany schedule')
 }

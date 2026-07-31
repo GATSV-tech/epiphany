@@ -4,8 +4,8 @@ import { join, resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { execFileSync } from 'node:child_process'
 
-// Install a background job that runs `epiphany ingest` every 10 minutes, so every session
-// your tools write to disk gets swept into the brain automatically. macOS (launchd) for now.
+// Install a persistent background watcher that captures every session your tools write to disk
+// as it happens (near-real-time), restarting itself if it ever dies. macOS (launchd) for now.
 
 const HOME = homedir()
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -17,8 +17,8 @@ export function runSchedule(): void {
   const logPath = join(HOME, '.epiphany', 'ingest.log')
 
   if (platform() !== 'darwin') {
-    console.log('Auto-ingest scheduling is macOS-only for now.')
-    console.log(`On Linux, add this cron line (crontab -e):\n  */10 * * * * ${NODE} ${CLI} ingest >> ${logPath} 2>&1`)
+    console.log('Background scheduling is macOS-only for now.')
+    console.log(`On Linux, run the watcher under systemd or with:\n  nohup ${NODE} ${CLI} watch >> ${logPath} 2>&1 &`)
     return
   }
 
@@ -36,10 +36,10 @@ export function runSchedule(): void {
   <array>
     <string>${NODE}</string>
     <string>${CLI}</string>
-    <string>ingest</string>
+    <string>watch</string>
   </array>
-  <key>StartInterval</key><integer>600</integer>
   <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
   <key>StandardOutPath</key><string>${logPath}</string>
   <key>StandardErrorPath</key><string>${logPath}</string>
 </dict>
@@ -53,7 +53,7 @@ export function runSchedule(): void {
   }
   execFileSync('launchctl', ['load', '-w', plistPath], { stdio: 'ignore' })
 
-  console.log('Scheduled. Epiphany will sweep new sessions into your brain every 10 minutes.')
+  console.log('Scheduled. Epiphany now captures new sessions as they happen, and restarts itself if it dies.')
   console.log(`  plist:   ${plistPath}`)
   console.log(`  log:     ${logPath}`)
   console.log(`  disable: launchctl unload ${plistPath}`)

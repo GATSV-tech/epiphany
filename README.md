@@ -7,7 +7,7 @@ Every AI you use forgets you the moment the chat ends. You re-explain the same c
 - **Local-first.** Your brain is a file on your disk. Nothing leaves the machine. No account, no cloud, no company owns your memory.
 - **Cross-model.** One shared memory across Claude (Desktop + Code), Grok, Gemini, Cursor, Antigravity, and Warp. Tell Grok something, ask Claude about it.
 - **Real memory, not bullet points.** Thoughts carry their reasoning and connect into a graph, so recall returns *why* something is true and what it followed from, not a lone fact. Ask a follow-up and it holds the thread.
-- **Never lose a session.** A background sweep reads the transcripts your tools already write to disk and files every session into the brain, even ones that crashed before anything was saved.
+- **Never lose a session.** A background watcher reads the transcripts your tools already write to disk and files every session into the brain in near-real-time, even ones that crashed before anything was saved.
 
 ---
 
@@ -18,7 +18,7 @@ Epiphany is a local [MCP](https://modelcontextprotocol.io) server plus a tiny CL
 1. It runs a small server on your machine that exposes two tools to any AI client: `recall` and `remember`.
 2. `epiphany connect <tool>` wires that server into each AI tool, in the tool's own config format, and installs a standing rule so the agent reaches for your memory on its own.
 3. Memories are embedded **on-device** (a local model, nothing sent anywhere) and stored in SQLite. Agents wire explicit reasoning connections between thoughts (`because`, `builds_on`, `part_of`, ...), and recall walks that graph to reconstruct the whole thought-string.
-4. A scheduled ingestor sweeps your tools' session logs into the brain so nothing is ever lost.
+4. A background watcher sees your tools' session logs the moment they change and sweeps them into the brain, so nothing is ever lost.
 
 The intelligence stays in the models you already use. The brain itself is a fast, private librarian: it holds, connects, and recalls. It never phones home.
 
@@ -75,9 +75,10 @@ That's it. Now talk to any connected AI. It will recall what you've told the oth
 epiphany connect <tool>   wire Epiphany into an AI tool (connector + rule)
 epiphany rule <tool>      update just the standing rule for a tool
 epiphany list             show supported tools
-epiphany status           show brain size, connected tools, and auto-ingest state
-epiphany ingest           sweep session logs into the brain now
-epiphany schedule         install the background auto-ingest (every 10 min)
+epiphany status           show brain size, connected tools, and auto-capture state
+epiphany ingest           sweep session logs into the brain now (one-shot)
+epiphany watch            run the near-real-time watcher in the foreground
+epiphany schedule         install the background watcher (captures sessions as they happen)
 ```
 
 Your brain lives at `~/.epiphany/brain.db`. It's yours. Back it up, inspect it, delete it, it's just SQLite.

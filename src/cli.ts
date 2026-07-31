@@ -1,5 +1,6 @@
 import { runHub } from './hub.js'
 import { runIngest } from './ingest.js'
+import { runWatch } from './watch.js'
 import { runSchedule } from './schedule.js'
 import { runStatus } from './status.js'
 
@@ -19,8 +20,9 @@ const HELP = [
   '  rule <tool>      update just the standing rule for a tool',
   '  list             show supported tools',
   '  status           show your brain size, connected tools, and auto-ingest state',
-  "  ingest           sweep your tools' session logs into the brain now",
-  '  schedule         install background auto-ingest (every 10 minutes)',
+  "  ingest           sweep your tools' session logs into the brain now (one-shot)",
+  '  watch            run the near-real-time watcher in the foreground',
+  '  schedule         install the background watcher (captures sessions as they happen)',
   '',
   'Tools: claude-desktop, claude-code, grok, gemini, cursor, antigravity, warp',
 ].join('\n')
@@ -29,6 +31,8 @@ async function main(): Promise<void> {
   const sub = process.argv[2]
   if (sub === 'ingest') {
     await runIngest()
+  } else if (sub === 'watch') {
+    await runWatch()
   } else if (sub === 'schedule') {
     runSchedule()
   } else if (sub === 'status') {
