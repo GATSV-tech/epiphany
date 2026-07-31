@@ -137,6 +137,14 @@ export class Brain {
     return this.store.count()
   }
 
+  edgeCount(): number {
+    return this.store.edgeCount()
+  }
+
+  sourceCounts(): Array<{ source: string; n: number }> {
+    return this.store.sourceCounts()
+  }
+
   isIngested(key: string): boolean {
     return this.store.isIngested(key)
   }

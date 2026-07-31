@@ -5,7 +5,7 @@
 Every AI you use forgets you the moment the chat ends. You re-explain the same context over and over, and when a session dies, the reasoning behind it is gone for good. Epiphany fixes that. It's a single memory that lives on **your** machine, that Claude, Grok, Gemini, and more all read from and write to, so what you tell one, the others already know.
 
 - **Local-first.** Your brain is a file on your disk. Nothing leaves the machine. No account, no cloud, no company owns your memory.
-- **Cross-model.** One shared memory across Claude (Desktop + Code), Grok, Gemini, Cursor, and Antigravity. Tell Grok something, ask Claude about it.
+- **Cross-model.** One shared memory across Claude (Desktop + Code), Grok, Gemini, Cursor, Antigravity, and Warp. Tell Grok something, ask Claude about it.
 - **Real memory, not bullet points.** Thoughts carry their reasoning and connect into a graph, so recall returns *why* something is true and what it followed from, not a lone fact. Ask a follow-up and it holds the thread.
 - **Never lose a session.** A background sweep reads the transcripts your tools already write to disk and files every session into the brain, even ones that crashed before anything was saved.
 
@@ -65,6 +65,7 @@ That's it. Now talk to any connected AI. It will recall what you've told the oth
 | Antigravity (Google IDE) | auto | shared with Gemini |
 | Claude Desktop | auto | guided (account setting) |
 | Cursor | auto | guided (app setting) |
+| Warp (terminal, Agent Mode) | auto | guided (app setting) |
 
 ---
 
@@ -74,6 +75,7 @@ That's it. Now talk to any connected AI. It will recall what you've told the oth
 epiphany connect <tool>   wire Epiphany into an AI tool (connector + rule)
 epiphany rule <tool>      update just the standing rule for a tool
 epiphany list             show supported tools
+epiphany status           show brain size, connected tools, and auto-ingest state
 epiphany ingest           sweep session logs into the brain now
 epiphany schedule         install the background auto-ingest (every 10 min)
 ```

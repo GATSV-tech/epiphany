@@ -1,6 +1,7 @@
 import { runHub } from './hub.js'
 import { runIngest } from './ingest.js'
 import { runSchedule } from './schedule.js'
+import { runStatus } from './status.js'
 
 // The single entry point for the Epiphany CLI.
 //   epiphany connect <tool>   wire Epiphany into an AI tool (its MCP connector + standing rule)
@@ -17,10 +18,11 @@ const HELP = [
   '  connect <tool>   wire Epiphany into an AI tool (writes its MCP connector + rule)',
   '  rule <tool>      update just the standing rule for a tool',
   '  list             show supported tools',
+  '  status           show your brain size, connected tools, and auto-ingest state',
   "  ingest           sweep your tools' session logs into the brain now",
   '  schedule         install background auto-ingest (every 10 minutes)',
   '',
-  'Tools: claude-desktop, claude-code, grok, gemini, cursor, antigravity',
+  'Tools: claude-desktop, claude-code, grok, gemini, cursor, antigravity, warp',
 ].join('\n')
 
 async function main(): Promise<void> {
@@ -29,6 +31,8 @@ async function main(): Promise<void> {
     await runIngest()
   } else if (sub === 'schedule') {
     runSchedule()
+  } else if (sub === 'status') {
+    runStatus()
   } else if (!sub || sub === 'help' || sub === '-h' || sub === '--help') {
     console.log(HELP)
   } else {

@@ -95,6 +95,18 @@ export class MemoryStore {
     return row.n
   }
 
+  edgeCount(): number {
+    const row = this.db.prepare('SELECT COUNT(*) AS n FROM edges').get() as { n: number }
+    return row.n
+  }
+
+  // How many memories came from each source (user, ingested sessions, etc.).
+  sourceCounts(): Array<{ source: string; n: number }> {
+    return this.db
+      .prepare('SELECT source, COUNT(*) AS n FROM memories GROUP BY source ORDER BY n DESC')
+      .all() as Array<{ source: string; n: number }>
+  }
+
   private hydrate(row: MemoryRow): Memory {
     return {
       id: row.id,
