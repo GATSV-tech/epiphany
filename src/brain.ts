@@ -145,6 +145,38 @@ export class Brain {
     return this.store.sourceCounts()
   }
 
+  // --- dashboard / curation helpers ---
+
+  recent(limit = 10): Memory[] {
+    return this.store.recent(limit)
+  }
+
+  get(id: number): Memory | undefined {
+    return this.store.getById(id)
+  }
+
+  forget(id: number): boolean {
+    return this.store.remove(id)
+  }
+
+  // Manually assert a reasoning connection between two existing memories.
+  link(from: number, rel: Relation, to: number): boolean {
+    if (from === to) return false
+    if (!this.store.getById(from) || !this.store.getById(to)) return false
+    this.store.addEdge(from, to, rel)
+    return true
+  }
+
+  // The explicit reasoning edges into and out of a memory, with the other end's text.
+  connectionsOf(id: number): {
+    out: Array<{ rel: string; id: number; content: string }>
+    in: Array<{ rel: string; id: number; content: string }>
+  } {
+    const out = this.store.edgesFrom(id).map(e => ({ rel: e.rel, id: e.dst, content: this.store.getById(e.dst)?.content ?? '(missing)' }))
+    const inc = this.store.edgesTo(id).map(e => ({ rel: e.rel, id: e.src, content: this.store.getById(e.src)?.content ?? '(missing)' }))
+    return { out, in: inc }
+  }
+
   isIngested(key: string): boolean {
     return this.store.isIngested(key)
   }

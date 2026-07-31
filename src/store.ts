@@ -90,6 +90,21 @@ export class MemoryStore {
     return row ? this.hydrate(row) : undefined
   }
 
+  recent(limit: number): Memory[] {
+    const rows = this.db
+      .prepare('SELECT id, content, source, created_at, embedding FROM memories ORDER BY id DESC LIMIT ?')
+      .all(limit) as MemoryRow[]
+    return rows.map(this.hydrate)
+  }
+
+  // Curation: forget a memory and every connection touching it.
+  remove(id: number): boolean {
+    const info = this.db.prepare('DELETE FROM memories WHERE id = ?').run(id)
+    this.db.prepare('DELETE FROM links WHERE a = ? OR b = ?').run(id, id)
+    this.db.prepare('DELETE FROM edges WHERE src = ? OR dst = ?').run(id, id)
+    return info.changes > 0
+  }
+
   count(): number {
     const row = this.db.prepare('SELECT COUNT(*) AS n FROM memories').get() as { n: number }
     return row.n

@@ -3,6 +3,7 @@ import { runIngest } from './ingest.js'
 import { runWatch } from './watch.js'
 import { runSchedule } from './schedule.js'
 import { runStatus } from './status.js'
+import { runDash } from './dash.js'
 
 // The single entry point for the Epiphany CLI.
 //   epiphany connect <tool>   wire Epiphany into an AI tool (its MCP connector + standing rule)
@@ -19,7 +20,8 @@ const HELP = [
   '  connect <tool>   wire Epiphany into an AI tool (writes its MCP connector + rule)',
   '  rule <tool>      update just the standing rule for a tool',
   '  list             show supported tools',
-  '  status           show your brain size, connected tools, and auto-ingest state',
+  '  dash             open the interactive dashboard (browse, search, curate)',
+  '  status           show your brain size, connected tools, and auto-capture state',
   "  ingest           sweep your tools' session logs into the brain now (one-shot)",
   '  watch            run the near-real-time watcher in the foreground',
   '  schedule         install the background watcher (captures sessions as they happen)',
@@ -37,6 +39,8 @@ async function main(): Promise<void> {
     runSchedule()
   } else if (sub === 'status') {
     runStatus()
+  } else if (sub === 'dash' || sub === 'dashboard') {
+    await runDash()
   } else if (!sub || sub === 'help' || sub === '-h' || sub === '--help') {
     console.log(HELP)
   } else {

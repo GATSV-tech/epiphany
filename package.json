@@ -1,6 +1,6 @@
 {
   "name": "epiphany",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "description": "One private, local memory your AI tools share. Cross-model, on-device, never lose a session.",
