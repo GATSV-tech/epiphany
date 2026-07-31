@@ -29,11 +29,17 @@ The intelligence stays in the models you already use. The brain itself is a fast
 Requires Node 18+.
 
 ```bash
+npm install -g epiphany-mcp   # puts the `epiphany` command on your PATH
+```
+
+Or build from source:
+
+```bash
 git clone https://github.com/GATSV-tech/epiphany.git
 cd epiphany
 npm install
 npm run build
-npm link          # puts the `epiphany` command on your PATH
+npm link
 ```
 
 Wire it into the tools you use, then fully restart each one:
@@ -97,7 +103,6 @@ Epiphany's core, local cross-model memory with reasoning graphs and automatic ca
 - **Reconciliation.** When a fact changes, the brain flags the conflict and you confirm the update, so memory self-corrects instead of piling up contradictions.
 - **Cloud bridge.** An optional relay so cloud-only surfaces (ChatGPT on the web, wearables) can reach your local brain.
 - **Desktop app.** A download-and-run shell for people who don't live in a terminal.
-- **One-line install** via npm.
 
 Contributions and ideas welcome.
 

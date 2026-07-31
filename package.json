@@ -1,12 +1,32 @@
 {
-  "name": "epiphany",
+  "name": "epiphany-mcp",
   "version": "0.5.0",
-  "private": true,
   "type": "module",
   "description": "One private, local memory your AI tools share. Cross-model, on-device, never lose a session.",
   "license": "MIT",
+  "mcpName": "io.github.GATSV-tech/epiphany",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "memory",
+    "ai",
+    "agent",
+    "local-first",
+    "claude",
+    "cross-model",
+    "embeddings"
+  ],
+  "homepage": "https://github.com/GATSV-tech/epiphany",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GATSV-tech/epiphany.git"
+  },
+  "bugs": {
+    "url": "https://github.com/GATSV-tech/epiphany/issues"
+  },
   "bin": {
-    "epiphany": "./dist/cli.mjs"
+    "epiphany": "./dist/cli.mjs",
+    "epiphany-mcp": "./dist/mcp-server.mjs"
   },
   "files": [
     "dist",
@@ -16,7 +36,8 @@
     "node": ">=18"
   },
   "scripts": {
-    "build": "esbuild src/cli.ts --bundle --platform=node --format=esm --packages=external --outfile=dist/cli.mjs --banner:js='#!/usr/bin/env node' && esbuild src/mcp-server.ts --bundle --platform=node --format=esm --packages=external --outfile=dist/mcp-server.mjs",
+    "build": "esbuild src/cli.ts --bundle --platform=node --format=esm --packages=external --outfile=dist/cli.mjs --banner:js='#!/usr/bin/env node' && esbuild src/mcp-server.ts --bundle --platform=node --format=esm --packages=external --outfile=dist/mcp-server.mjs --banner:js='#!/usr/bin/env node'",
+    "prepublishOnly": "npm run build",
     "test": "tsx scripts/thread-test.ts && tsx scripts/mcp-test.ts",
     "thread-test": "tsx scripts/thread-test.ts",
     "mcp-test": "tsx scripts/mcp-test.ts"

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.GATSV-tech/epiphany",
+  "description": "One private, local memory your AI tools share. Cross-model, on-device, never lose a session.",
+  "repository": {
+    "url": "https://github.com/GATSV-tech/epiphany",
+    "source": "github"
+  },
+  "version": "0.5.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "epiphany-mcp",
+      "version": "0.5.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
