@@ -164,6 +164,7 @@ function replaceEpiphanyBlock(content: string, block: string): string {
 
 const GUIDED_ACCOUNT = 'Paste the Epiphany rule into Claude Settings > Profile > "Instructions for Claude" (account-level, not a file).'
 const GUIDED_CURSOR = 'Paste the Epiphany rule into Cursor Settings > Rules > User Rules (Cursor keeps global rules in-app, not a file).'
+const GUIDED_WARP = 'Paste the Epiphany rule into Warp under Settings > AI > Rules (or Warp Drive > Rules) so Agent Mode reaches for your memory on its own.'
 
 // Where each tool keeps its global rules file (null = app/account-level, handled via guidance).
 const rulePaths: Record<string, string | null> = {
@@ -173,6 +174,7 @@ const rulePaths: Record<string, string | null> = {
   gemini: join(HOME, '.gemini', 'GEMINI.md'),
   cursor: null,
   antigravity: null, // shares ~/.gemini/GEMINI.md
+  warp: null, // Warp keeps rules in-app (Warp Drive), handled via guidance
 }
 
 interface Adapter {
@@ -218,9 +220,16 @@ const adapters: Record<string, Adapter> = {
       },
     ],
   },
+  warp: {
+    label: 'Warp (terminal, Agent Mode)',
+    connect: () => [
+      upsertJsonMcp(join(HOME, '.warp', '.mcp.json')),
+      { ok: true, msg: 'rule is app-level (guided)', guided: GUIDED_WARP },
+    ],
+  },
 }
 
-function runSteps(label: string, steps: Step[]): void {
+function runSteps(label: string, steps: Step[], restart: string): void {
   console.log(`${label}...`)
   let anyGuided = false
   let anyFail = false
@@ -233,7 +242,7 @@ function runSteps(label: string, steps: Step[]): void {
     if (!s.ok) anyFail = true
   }
   if (anyGuided) console.log(`\n--- Epiphany rule to paste ---\n${RULE}--- end ---`)
-  console.log(`\n${anyFail ? 'Finished with errors above.' : 'Done.'} Fully restart ${label} so it loads Epiphany.`)
+  console.log(`\n${anyFail ? 'Finished with errors above.' : 'Done.'} Fully restart ${restart} so it loads Epiphany.`)
 }
 
 export function runHub(argv: string[]): void {
@@ -260,7 +269,7 @@ export function runHub(argv: string[]): void {
       console.log(`${tool}: rule is app/account-level, not a file. Paste it manually:\n\n${RULE}`)
       return
     }
-    runSteps(`Updating Epiphany rule for ${tool}`, [ruleFile(path)])
+    runSteps(`Updating Epiphany rule for ${tool}`, [ruleFile(path)], tool)
     return
   }
 
@@ -275,5 +284,5 @@ export function runHub(argv: string[]): void {
     process.exit(1)
   }
 
-  runSteps(`Connecting Epiphany to ${adapter.label}`, adapter.connect())
+  runSteps(`Connecting Epiphany to ${adapter.label}`, adapter.connect(), adapter.label)
 }
