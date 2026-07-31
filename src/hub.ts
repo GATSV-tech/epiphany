@@ -125,6 +125,27 @@ function claudeCodeConnector(): Step {
   }
 }
 
+// Connector: Hermes (Nous Research) keeps MCP servers in ~/.hermes/config.yaml; its CLI is the safe way in.
+function hermesConnector(): Step {
+  try {
+    try {
+      execFileSync('hermes', ['mcp', 'remove', NAME], { stdio: 'ignore' })
+    } catch {
+      // not there yet, fine
+    }
+    // `--args` must be last; it consumes the rest as the stdio command's arguments.
+    // `hermes mcp add` is discovery-first: it connects, lists tools, then prompts to enable them.
+    // Feed "Y" so the non-interactive install auto-confirms instead of cancelling.
+    execFileSync('hermes', ['mcp', 'add', NAME, '--command', NODE, '--args', SERVER], {
+      input: 'Y\n',
+      stdio: ['pipe', 'ignore', 'ignore'],
+    })
+    return { ok: true, msg: 'connector -> hermes (~/.hermes/config.yaml)' }
+  } catch (e) {
+    return { ok: false, msg: `hermes mcp add failed: ${(e as Error).message}` }
+  }
+}
+
 // Rule: create, append, or UPDATE the standing rule in a markdown rules file
 // (CLAUDE.md, AGENTS.md, GEMINI.md). If an Epiphany block already exists, replace it in place.
 function ruleFile(rulePath: string): Step {
@@ -165,6 +186,7 @@ function replaceEpiphanyBlock(content: string, block: string): string {
 const GUIDED_ACCOUNT = 'Paste the Epiphany rule into Claude Settings > Profile > "Instructions for Claude" (account-level, not a file).'
 const GUIDED_CURSOR = 'Paste the Epiphany rule into Cursor Settings > Rules > User Rules (Cursor keeps global rules in-app, not a file).'
 const GUIDED_WARP = 'Paste the Epiphany rule into Warp under Settings > AI > Rules (or Warp Drive > Rules) so Agent Mode reaches for your memory on its own.'
+const GUIDED_HERMES = 'Paste the Epiphany rule into your Hermes agent instructions so it reaches for your memory on its own (Hermes loads project AGENTS.md and its configured system prompt; ~/.hermes/SOUL.md is persona/tone only).'
 
 // Where each tool keeps its global rules file (null = app/account-level, handled via guidance).
 const rulePaths: Record<string, string | null> = {
@@ -175,6 +197,7 @@ const rulePaths: Record<string, string | null> = {
   cursor: null,
   antigravity: null, // shares ~/.gemini/GEMINI.md
   warp: null, // Warp keeps rules in-app (Warp Drive), handled via guidance
+  hermes: null, // Hermes rule location varies (AGENTS.md / system prompt), handled via guidance
 }
 
 interface Adapter {
@@ -226,6 +249,10 @@ const adapters: Record<string, Adapter> = {
       upsertJsonMcp(join(HOME, '.warp', '.mcp.json')),
       { ok: true, msg: 'rule is app-level (guided)', guided: GUIDED_WARP },
     ],
+  },
+  hermes: {
+    label: 'Hermes (Nous Research agent)',
+    connect: () => [hermesConnector(), { ok: true, msg: 'rule is instruction-level (guided)', guided: GUIDED_HERMES }],
   },
 }
 

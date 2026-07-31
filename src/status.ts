@@ -21,6 +21,7 @@ const TOOL_CONFIGS: Array<{ tool: string; path: string }> = [
   { tool: 'cursor', path: join(HOME, '.cursor', 'mcp.json') },
   { tool: 'antigravity', path: join(HOME, '.gemini', 'config', 'mcp_config.json') },
   { tool: 'warp', path: join(HOME, '.warp', '.mcp.json') },
+  { tool: 'hermes', path: join(HOME, '.hermes', 'config.yaml') },
 ]
 
 function isConnected(configPath: string): boolean {
