@@ -15,7 +15,7 @@ import { runDash } from './dash.js'
 const HELP = [
   'Epiphany - one private, local memory your AI tools share.',
   '',
-  'Usage: epiphany <command>',
+  'Usage: epiphany [command]   (no command opens the dashboard)',
   '',
   '  connect <tool>   wire Epiphany into an AI tool (writes its MCP connector + rule)',
   '  rule <tool>      update just the standing rule for a tool',
@@ -39,9 +39,10 @@ async function main(): Promise<void> {
     runSchedule()
   } else if (sub === 'status') {
     runStatus()
-  } else if (sub === 'dash' || sub === 'dashboard') {
+  } else if (!sub || sub === 'dash' || sub === 'dashboard') {
+    // Bare `epiphany` opens the dashboard — the fastest way in.
     await runDash()
-  } else if (!sub || sub === 'help' || sub === '-h' || sub === '--help') {
+  } else if (sub === 'help' || sub === '-h' || sub === '--help') {
     console.log(HELP)
   } else {
     runHub(process.argv.slice(2)) // connect / rule / list

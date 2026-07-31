@@ -53,6 +53,8 @@ epiphany schedule
 
 That's it. Now talk to any connected AI. It will recall what you've told the others and save what's worth keeping, on its own.
 
+Run `epiphany` with no arguments any time to open the dashboard and look inside your brain.
+
 ---
 
 ## Supported tools
