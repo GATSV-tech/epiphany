@@ -86,6 +86,7 @@ epiphany connect <tool>   wire Epiphany into an AI tool (connector + rule)
 epiphany rule <tool>      update just the standing rule for a tool
 epiphany list             show supported tools
 epiphany dash             open the interactive dashboard (browse, search, curate)
+epiphany graph            see your whole brain as an interactive visual graph
 epiphany status           show brain size, connected tools, and auto-capture state
 epiphany ingest           sweep session logs into the brain now (one-shot)
 epiphany watch            run the near-real-time watcher in the foreground

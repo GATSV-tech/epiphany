@@ -4,6 +4,7 @@ import { runWatch } from './watch.js'
 import { runSchedule } from './schedule.js'
 import { runStatus } from './status.js'
 import { runDash } from './dash.js'
+import { runGraph } from './graph.js'
 
 // The single entry point for the Epiphany CLI.
 //   epiphany connect <tool>   wire Epiphany into an AI tool (its MCP connector + standing rule)
@@ -21,6 +22,7 @@ const HELP = [
   '  rule <tool>      update just the standing rule for a tool',
   '  list             show supported tools',
   '  dash             open the interactive dashboard (browse, search, curate)',
+  '  graph            open your brain as a visual graph in the browser',
   '  status           show your brain size, connected tools, and auto-capture state',
   "  ingest           sweep your tools' session logs into the brain now (one-shot)",
   '  watch            run the near-real-time watcher in the foreground',
@@ -39,6 +41,8 @@ async function main(): Promise<void> {
     runSchedule()
   } else if (sub === 'status') {
     runStatus()
+  } else if (sub === 'graph') {
+    runGraph()
   } else if (!sub || sub === 'dash' || sub === 'dashboard') {
     // Bare `epiphany` opens the dashboard — the fastest way in.
     await runDash()

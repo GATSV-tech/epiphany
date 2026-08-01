@@ -151,6 +151,18 @@ export class Brain {
     return this.store.recent(limit)
   }
 
+  all(): Memory[] {
+    return this.store.all()
+  }
+
+  allEdges(): Array<{ src: number; dst: number; rel: string }> {
+    return this.store.allEdges()
+  }
+
+  allLinks(): Array<{ a: number; b: number; weight: number }> {
+    return this.store.allLinks()
+  }
+
   get(id: number): Memory | undefined {
     return this.store.getById(id)
   }

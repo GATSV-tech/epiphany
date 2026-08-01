@@ -167,6 +167,16 @@ export class MemoryStore {
     return this.db.prepare('SELECT src, rel FROM edges WHERE dst = ?').all(id) as Array<{ src: number; rel: string }>
   }
 
+  // --- whole-graph reads (for the visual graph view) ---
+
+  allEdges(): Array<{ src: number; dst: number; rel: string }> {
+    return this.db.prepare('SELECT src, dst, rel FROM edges').all() as Array<{ src: number; dst: number; rel: string }>
+  }
+
+  allLinks(): Array<{ a: number; b: number; weight: number }> {
+    return this.db.prepare('SELECT a, b, weight FROM links').all() as Array<{ a: number; b: number; weight: number }>
+  }
+
   // --- ingest dedup: which external session logs we've already indexed ---
 
   isIngested(key: string): boolean {
