@@ -26,7 +26,7 @@ const HELP = [
   '  watch            run the near-real-time watcher in the foreground',
   '  schedule         install the background watcher (captures sessions as they happen)',
   '',
-  'Tools: claude-desktop, claude-code, grok, gemini, cursor, antigravity, warp, hermes',
+  'Tools: claude-desktop, claude-code, grok, gemini, cursor, antigravity, warp, hermes, perplexity',
 ].join('\n')
 
 async function main(): Promise<void> {

@@ -187,6 +187,8 @@ const GUIDED_ACCOUNT = 'Paste the Epiphany rule into Claude Settings > Profile >
 const GUIDED_CURSOR = 'Paste the Epiphany rule into Cursor Settings > Rules > User Rules (Cursor keeps global rules in-app, not a file).'
 const GUIDED_WARP = 'Paste the Epiphany rule into Warp under Settings > AI > Rules (or Warp Drive > Rules) so Agent Mode reaches for your memory on its own.'
 const GUIDED_HERMES = 'Paste the Epiphany rule into your Hermes agent instructions so it reaches for your memory on its own (Hermes loads project AGENTS.md and its configured system prompt; ~/.hermes/SOUL.md is persona/tone only).'
+const GUIDED_PERPLEXITY_MCP = 'Perplexity for Mac runs local MCP through a helper. In Perplexity: Settings > Connectors, install the PerplexityXPC helper if prompted, then on the Simple tab add a server named "epiphany" with command: npx -y epiphany-mcp. Restart Perplexity.'
+const GUIDED_PERPLEXITY_RULE = 'Paste the Epiphany rule into Perplexity Settings > Personalize (your AI profile / custom instructions) so it reaches for your memory on its own.'
 
 // Where each tool keeps its global rules file (null = app/account-level, handled via guidance).
 const rulePaths: Record<string, string | null> = {
@@ -198,6 +200,7 @@ const rulePaths: Record<string, string | null> = {
   antigravity: null, // shares ~/.gemini/GEMINI.md
   warp: null, // Warp keeps rules in-app (Warp Drive), handled via guidance
   hermes: null, // Hermes rule location varies (AGENTS.md / system prompt), handled via guidance
+  perplexity: null, // Perplexity keeps connectors + rules in-app, handled via guidance
 }
 
 interface Adapter {
@@ -253,6 +256,13 @@ const adapters: Record<string, Adapter> = {
   hermes: {
     label: 'Hermes (Nous Research agent)',
     connect: () => [hermesConnector(), { ok: true, msg: 'rule is instruction-level (guided)', guided: GUIDED_HERMES }],
+  },
+  perplexity: {
+    label: 'Perplexity (Mac app)',
+    connect: () => [
+      { ok: true, msg: 'connector is app-level (guided)', guided: GUIDED_PERPLEXITY_MCP },
+      { ok: true, msg: 'rule is app-level (guided)', guided: GUIDED_PERPLEXITY_RULE },
+    ],
   },
 }
 

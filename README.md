@@ -5,7 +5,7 @@
 Every AI you use forgets you the moment the chat ends. You re-explain the same context over and over, and when a session dies, the reasoning behind it is gone for good. Epiphany fixes that. It's a single memory that lives on **your** machine, that Claude, Grok, Gemini, and more all read from and write to, so what you tell one, the others already know.
 
 - **Local-first.** Your brain is a file on your disk. Nothing leaves the machine. No account, no cloud, no company owns your memory.
-- **Cross-model.** One shared memory across Claude (Desktop + Code), Grok, Gemini, Cursor, Antigravity, Warp, and Hermes. Tell Grok something, ask Claude about it.
+- **Cross-model.** One shared memory across Claude (Desktop + Code), Grok, Gemini, Cursor, Antigravity, Warp, Hermes, and Perplexity. Tell Grok something, ask Claude about it.
 - **Real memory, not bullet points.** Thoughts carry their reasoning and connect into a graph, so recall returns *why* something is true and what it followed from, not a lone fact. Ask a follow-up and it holds the thread.
 - **Never lose a session.** A background watcher reads the transcripts your tools already write to disk and files every session into the brain in near-real-time, even ones that crashed before anything was saved.
 
@@ -75,6 +75,7 @@ Run `epiphany` with no arguments any time to open the dashboard and look inside 
 | Cursor | auto | guided (app setting) |
 | Warp (terminal, Agent Mode) | auto | guided (app setting) |
 | Hermes (Nous Research agent) | auto | guided (instructions) |
+| Perplexity (Mac app) | guided | guided (instructions) |
 
 ---
 
